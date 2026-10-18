@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arquitectura FinTech & Banca de Agentes — Manual</title>
+  <meta name="description" content="Manual interactivo de Arquitectura FinTech: de mainframes legacy a microservicios event-driven, ISO 20022, Open Banking PSD2/PSD3 y Banca de Agentes Autónomos con IA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- ===================== Sidebar ===================== -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">F</div>
+          <div class="brand-text">
+            <h1>FinTech Manual</h1>
+            <span>Arquitectura · 2026</span>
+          </div>
+        </div>
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="text" id="search-input" placeholder="Buscar en el manual…" aria-label="Buscar en el manual">
+        </div>
+        <div class="progress-card">
+          <div class="progress-header">
+            <span>Progreso</span>
+            <span id="progress-val">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div id="progress-fill" class="progress-bar-fill"></div>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav" aria-label="Navegación principal">
+        <div class="nav-group">
+          <div class="nav-group-title">Inicio</div>
+          <a class="nav-item active" data-target="introduccion" id="nav-introduccion">
+            <span aria-hidden="true">🚀</span>
+            <span class="nav-text">Introducción</span>
+            <span class="badge">00</span>
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-title">Capítulos</div>
+          <a class="nav-item" data-target="legacy-cloud" id="nav-legacy-cloud">
+            <span aria-hidden="true">🏛️</span>
+            <span class="nav-text">Legacy → Cloud-Native</span>
+            <span class="badge">01</span>
+          </a>
+          <a class="nav-item" data-target="iso-20022" id="nav-iso-20022">
+            <span aria-hidden="true">📨</span>
+            <span class="nav-text">ISO 20022 & Rieles</span>
+            <span class="badge">02</span>
+          </a>
+          <a class="nav-item" data-target="open-banking" id="nav-open-banking">
+            <span aria-hidden="true">🌐</span>
+            <span class="nav-text">Open Banking & PSD2</span>
+            <span class="badge">03</span>
+          </a>
+          <a class="nav-item" data-target="agentic-banking" id="nav-agentic-banking">
+            <span aria-hidden="true">🤖</span>
+            <span class="nav-text">Banca de Agentes IA</span>
+            <span class="badge">04</span>
+          </a>
+        </div>
+        <div class="nav-group">
+          <div class="nav-group-title">Recursos</div>
+          <a class="nav-item" data-target="herramientas" id="nav-herramientas">
+            <span aria-hidden="true">🧰</span>
+            <span class="nav-text">Recursos & Referencias</span>
+            <span class="badge">05</span>
+          </a>
+        </div>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Cambiar tema claro/oscuro">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-text">Modo Claro</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===================== Main ===================== -->
+    <div class="main-wrapper">
+      <header class="top-header">
+        <button id="mobile-toggle-btn" class="mobile-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">☰</button>
+        <div class="header-breadcrumbs">
+          <span>FinTech Manual</span>
+          <span>/</span>
+          <span id="current-crumb" class="active-crumb">Introducción</span>
+        </div>
+        <div class="header-actions">
+          <span class="header-tag">ISO 20022 · PSD2 · Agentic</span>
+        </div>
+      </header>
+
+      <main class="content-body">
+
+        <!-- ==================== 00 · INTRODUCCIÓN ==================== -->
+        <section id="introduccion" class="doc-section active" aria-labelledby="introduccion-heading">
+          <div class="hero">
+            <h1 id="introduccion-heading">Arquitectura FinTech & Banca de Agentes</h1>
+            <p class="hero-subtitle">Manual interactivo sobre la transformación de la arquitectura bancaria: de mainframes legacy en COBOL a microservicios event-driven en la nube, el estándar ISO 20022, Open Banking y la generación de banca autónoma con agentes de IA.</p>
+            <div class="hero-meta">
+              <span class="badge">Manual SPA</span>
+              <span class="badge">ISO 20022</span>
+              <span class="badge">Agentic Banking</span>
+              <span class="badge">2026</span>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <h2>🎯 ¿De qué trata este manual?</h2>
+            <p>La infraestructura financiera vive una transición histórica. Los sistemas bancarios se construyeron hace décadas sobre mainframes monolíticos en COBOL que no pueden procesar pagos en tiempo real ni integrarse con servicios modernos de inteligencia artificial. Este manual recorre, capítulo a capítulo, los pilares de la nueva arquitectura FinTech: marco de mensajería <strong>ISO 20022</strong>, rieles de pago instantáneo, <strong>Open Banking</strong> bajo PSD2/PSD3, seguridad <strong>FAPI</strong> con OAuth 2.1 y mTLS, y la emergente <strong>Banca de Agentes</strong> autónomos impulsada por LLMs.</p>
+            <p>Cada capítulo combina teoría con componentes interactivos: un <strong>Inspector de mensajes ISO 20022</strong> para explorar la estructura real de los payloads <code>pacs.008</code>, <code>camt.053</code> y <code>pain.001</code>, y un <strong>diagrama animado de flujo de transacción</strong> que visualiza el viaje de un pago desde la app del usuario hasta el core bancario event-driven.</p>
+          </div>
+
+          <div class="content-block">
+            <h2>📚 Lo que aprenderás</h2>
+            <div class="cards-grid">
+              <div class="card">
+                <span class="card-icon">🏛️</span>
+                <h3 class="card-title">Legacy → Cloud-Native</h3>
+                <p class="card-desc">Cómo los bancos migran de mainframes COBOL a microservicios event-driven en Kubernetes, con Kafka como bus de eventos y patrones Saga/CQRS.</p>
+              </div>
+              <div class="card">
+                <span class="card-icon">📨</span>
+                <h3 class="card-title">ISO 20022</h3>
+                <p class="card-desc">El estándar de mensajería financiera global: estructura XML, mensajes (<code>pacs.008</code>, <code>camt.053</code>, <code>pain.001</code>) y rieles instantáneos FedNow, PIX, SEPA Instant.</p>
+              </div>
+              <div class="card">
+                <span class="card-icon">🌐</span>
+                <h3 class="card-title">Open Banking</h3>
+                <p class="card-desc">PSD2 y la próxima PSD3, Financial-grade API (FAPI), OAuth 2.1, Mutual TLS, consentimiento del cliente y la openedfinance API economy.</p>
+              </div>
+              <div class="card">
+                <span class="card-icon">🤖</span>
+                <h3 class="card-title">Agentic Banking</h3>
+                <p class="card-desc">Cómo los agentes autónomos de IA ejecutan transferencias, conciliaciones contables y gestión de riesgos con autorización delegada segura.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout info">
+            <div class="callout-icon">💡</div>
+            <div class="callout-content">
+              <h4>Cómo navegar</h4>
+              <p>Usa el menú lateral para saltar entre capítulos. Cada capítulo tiene una casilla de "marcar como completado" que alimenta la barra de progreso (persistente en este navegador). El buscador filtra el índice; la tecla <code>/</code> lo enfoca.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 01 · LEGACY → CLOUD ==================== -->
+        <section id="legacy-cloud" class="doc-section" aria-labelledby="legacy-cloud-heading">
+          <div class="section-header">
+            <span class="section-tag">Capítulo 01</span>
+            <h2 class="section-title" id="legacy-cloud-heading">De Mainframes Legacy a Microservicios Event-Driven</h2>
+            <p class="section-description">El corazón del cambio arquitectónico: cómo los bancos desmontan monolitos COBOL de decades de antigüedad y los reemplazan por microservicios en la nube que comunican vía un bus de eventos.</p>
+          </div>
+
+          <div class="content-block">
+            <h3>El problema del mainframe</h3>
+            <p>El 80% de las transacciones bancarias mundiales siguen corriendo sobre COBOL en mainframes IBM. Estos sistemas son <strong>extremadamente fiables</strong> para procesamiento batch, pero presentan tres limitantes architecturales para la era FinTech:</p>
+            <ul>
+              <li><strong>Integración:</strong> no exponen APIs REST de forma natural; cada integración requiere un adaptador ESB costoso.</li>
+              <li><strong>Escala:</strong> el licenciamiento y la capacidad están dimensionados para picos batch nocturnos, no para ráfagas de pagos instantáneos.</li>
+              <li><strong>Talent:</strong> el conocimiento de COBOL se jubila con sus ingenieros. Cada vez hay menos desarrolladores que lo mantengan.</li>
+            </ul>
+          </div>
+
+          <div class="content-block">
+            <h3>Arquitectura objetivo: event-driven</h3>
+            <p>La arquitectura moderna adopta microservicios que publican y consumen eventos a través de un bus como <strong>Apache Kafka</strong> o <strong>Redpanda</strong>. Esto desacopla a los productores (servicio de pagos) de los consumidores (notificación, antifraude, ledger), permitiendo <strong>pago en tiempo real</strong> y extensión con nuevos servicios (incluyendo agentes IA) sin tocar el core.</p>
+
+            <div class="compare">
+              <div class="compare-box compare-bad">
+                <h4>🏛️ Legacy Monolítico</h4>
+                <ul>
+                  <li>Single tier, batch nocturno</li>
+                  <li>ESB con adaptadores COBOL</li>
+                  <li>Vertido en base relacional única</li>
+                  <li>Sin eventos: acoplamiento fuerte</li>
+                  <li>Escalar = comprar más MIPS</li>
+                </ul>
+              </div>
+              <div class="compare-box compare-good">
+                <h4>☁️ Event-Driven Cloud-Native</h4>
+                <ul>
+                  <li>Microservicios en Kubernetes</li>
+                  <li>Kafka como bus de eventos</li>
+                  <li>Una BD por servicio (polyglot)</li>
+                  <li>Saga / CQRS para consistencia</li>
+                  <li>Escalar replicas horizontal</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <h3>El bus de eventos: Kafka en la banca</h3>
+            <p>En un bus Kafka, cada dominio funcional (pagos, cuentas, KYC) publica eventos versionados a un <em>topic</em>. Los consumidores mantienen su propio offset y materializan vistas de lectura en su propia base de datos (pattern <strong>CQRS</strong>).</p>
+            <div class="code-wrapper">
+              <div class="code-header">
+                <span class="code-lang">YAML</span>
+                <button class="copy-btn">📋 Copiar</button>
+              </div>
+              <pre><code># Topicos Kafka de un banco event-driven
+payments.requests         # pacs.008 normalizado (JSON)
+payments.events           # confirmaciones, rechazos, amortizations
+accounts.balance.changed  # evento delta de saldo
+fraud.signals             # alertas del modelo antifraude
+ledger.entries            # double-entry bookkeeping append-only</code></pre>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <h3>Patrones clave: Saga y CQRS</h3>
+            <p>Las transacciones distribuidas (XA, two-phase commit) son inviablees a escala FinTech. En su lugar se usan <strong>Sagas</strong>: secuencias de pasos locales cada uno con un evento de compensación. <strong>CQRS</strong> separa el modelo de escritura (events append-only) del de lectura (vistas materializadas) para optimizar cada lado.</p>
+
+            <div class="flow-diagram" id="flow-diagram">
+              <div class="flow-diagram-header">
+                <span class="flow-diagram-title">Flujo: pago instantáneo event-driven</span>
+                <div class="flow-actions">
+                  <button class="flow-btn primary" id="flow-play-btn" aria-label="Reproducir animación de flujo">▶ Play</button>
+                  <button class="flow-btn" id="flow-reset-btn" aria-label="Reiniciar animación de flujo">↺ Reset</button>
+                </div>
+              </div>
+              <div class="flow-canvas">
+                <div class="flow-node" data-flow="app">
+                  <div class="flow-node-icon">📱</div>
+                  <div class="flow-node-content">
+                    <div class="flow-node-title">App del usuario</div>
+                    <div class="flow-node-desc">Envía orden de transferencia vía Open Banking API.</div>
+                  </div>
+                  <span class="flow-node-tag">POST /payments</span>
+                </div>
+                <div class="flow-node" data-flow="api">
+                  <div class="flow-node-icon">🌐</div>
+                  <div class="flow-node-content">
+                    <div class="flow-node-title">API Gateway / BFF</div>
+                    <div class="flow-node-desc">Valida OAuth 2.1, scope <code>payments</code> y firma del payload.</div>
+                  </div>
+                  <span class="flow-node-tag">FAPI</span>
+                </div>
+                <div class="flow-node" data-flow="kafka">
+                  <div class="flow-node-icon">🚌</div>
+                  <div class="flow-node-content">
+                    <div class="flow-node-title">Bus de eventos (Kafka)</div>
+                    <div class="flow-node-desc">Publica <code>payments.requests</code> con un pacs.008 en JSON.</div>
+                  </div>
+                  <span class="flow-node-tag">event</span>
+                </div>
+                <div class="flow-node" data-flow="agent">
+                  <div class="flow-node-icon">🤖</div>
+                  <div class="flow-node-content">
+                    <div class="flow-node-title">Agente antifraude</div>
+                    <div class="flow-node-desc">Consume el evento, aplica el modelo de riesgo, emite <code>fraud.signals</code>.</div>
+                  </div>
+                  <span class="flow-node-tag">consumer</span>
+                </div>
+                <div class="flow-node" data-flow="core">
+                  <div class="flow-node-icon">🏛️</div>
+                  <div class="flow-node-content">
+                    <div class="flow-node-title">Core Bancario</div>
+                    <div class="flow-node-desc">Acredita en ledger vía ISO 20022 y publica <code>payments.events</code>.</div>
+                  </div>
+                  <span class="flow-node-tag">confirm</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout warning">
+            <div class="callout-icon">⚠️</div>
+            <div class="callout-content">
+              <h4>¿Estrangler, no big-bang?</h4>
+              <p>La migración nunca se hace reescribiendo todo a la vez. Se aplica el <strong>pattern Strangler Fig</strong>: el nuevo sistema event-driven se pone por delante como fachada API y va sustituyendo funcionalidades del mainframe una a una, pagando cada una asíncronamente al legacy hasta retirarlo.</p>
+            </div>
+          </div>
+
+          <div class="completion-box">
+            <span>¿Has revisado y comprendido los conceptos de este capítulo?</span>
+            <button class="completion-btn" data-section="legacy-cloud">Marcar como Completado</button>
+          </div>
+        </section>
+
+        <!-- ==================== 02 · ISO 20022 & RIELES ==================== -->
+        <section id="iso-20022" class="doc-section" aria-labelledby="iso-20022-heading">
+          <div class="section-header">
+            <span class="section-tag">Capítulo 02</span>
+            <h2 class="section-title" id="iso-20022-heading">ISO 20022 & Rieles de Pago Instantáneo</h2>
+            <p class="section-description">El estándar común que sustituye a SWIFT MT y a los formatos propietarios nacionales. Define cómo se estructuran los mensajes financieros en XML y permite interoperabilidad entre bancos y rieles de pago instantáneo del mundo.</p>
+          </div>
+
+          <div class="content-block">
+            <h3>¿Qué es ISO 20022?</h3>
+            <p>ISO 20022 es un <strong>estándar de mensajería financiera</strong> desarrollado por ISO y mantenido por SWIFT. Define un <em>dictionary</em> de elementos de negocio (<code>BIC</code>, <code>IBAN</code>, <code>Amount</code>, <code>Date</code>) y plantillas de mensajes (<em>message definitions</em>) que cubren pagos, reporting, tarjetas, valores y treasury. Cada mensaje tiene un nombre simbólico de 4 letras + número de versión:</p>
+            <ul>
+              <li><code>pacs.008</code> — Customer Credit Transfer (instrucción de transferencia cliente a cliente).</li>
+              <li><code>pacs.009</code> — FI-to-FI Credit Transfer (entre instituciones financieras).</li>
+              <li><code>camt.053</code> — Bank-to-customer statement (extracto bancario).</li>
+              <li><code>pain.001</code> — Customer payment initiation (iniciación de pago del cliente).</li>
+            </ul>
+          </div>
+
+          <div class="content-block">
+            <h3>Inspector de mensajes ISO 20022</h3>
+            <p>Selecciona un mensaje para ver su estructura XML simplificada y sus datos de cabecera:</p>
+            <div class="iso-inspector">
+              <div class="iso-inspector-header">
+                <span class="iso-inspector-title">🔍 Inspector ISO 20022</span>
+                <select id="iso-message-select" class="iso-message-select" aria-label="Selecciona mensaje ISO 20022">
+                  <option value="pacs.008">pacs.008 — Customer Credit Transfer</option>
+                  <option value="camt.053">camt.053 — Bank Statement</option>
+                  <option value="pain.001">pain.001 — Payment Initiation</option>
+                </select>
+              </div>
+              <div id="iso-meta" class="iso-meta"></div>
+              <div id="iso-payload-viewer" class="iso-payload"></div>
+            </div>
+            <div class="callout info">
+              <div class="callout-icon">💡</div>
+              <div class="callout-content">
+                <h4>Simulación educativa</h4>
+                <p>Las muestras están simplificadas para fines didácticos. Los payloads reales alcanzan varios KB, namespaces más ricos y validating business rules. Consulta <a href="https://www.iso20022.org/" target="_blank" rel="noopener">iso20022.org</a> para el esquema completo.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <h3>Rieles de pago instantáneo globales</h3>
+            <table>
+              <thead>
+                <tr><th>Riel</th><th>Región</th><th>Lanzamiento</th><th>Característica</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>FedNow</strong></td><td>EE. UU.</td><td>2023</td><td>24/7/365, liquidación al destinatario en &lt; 60 s.</td></tr>
+                <tr><td><strong>PIX</strong></td><td>Brasil</td><td>2020</td><td>Adopción masiva con QR y clave CPF/telefone.</td></tr>
+                <tr><td><strong>SEPA Instant</strong></td><td>UE</td><td>2017</td><td>Hasta 100 000 € en 10 s, vía EBA Clearing/T2.</td></tr>
+                <tr><td><strong>UPI</strong></td><td>India</td><td>2016</td><td>Volumen más grande del mundo (millones por minuto).</td></tr>
+                <tr><td><strong>SWIFT gpi</strong></td><td>Global</td><td>2017</td><td>Trazabilidad cross-border con ISO 20022 (CBPR+).</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout success">
+            <div class="callout-icon">✅</div>
+            <div class="callout-content">
+              <h4>Convergencia SWIFT MT → MX</h4>
+              <p>SWIFT migra en 2025 los mensajes cross-border de MX (MT103, MT202) a ISO 20022 (pacs.008, pacs.009), unificando los formatos de reporting intradía y permitiendo más datos estructurados por pago (remitente, beneficiario, propósito, regulatorio).</p>
+            </div>
+          </div>
+
+          <div class="completion-box">
+            <span>¿Has revisado y comprendido los conceptos de este capítulo?</span>
+            <button class="completion-btn" data-section="iso-20022">Marcar como Completado</button>
+          </div>
+        </section>
+
+        <!-- ==================== 03 · OPEN BANKING & PSD2 ==================== -->
+        <section id="open-banking" class="doc-section" aria-labelledby="open-banking-heading">
+          <div class="section-header">
+            <span class="section-tag">Capítulo 03</span>
+            <h2 class="section-title" id="open-banking-heading">Open Banking, PSD2/PSD3 y Seguridad FAPI</h2>
+            <p class="section-description">La apertura de la banca por regulación: el cliente es dueño de sus datos financieros y autoriza a terceros (AISP, PISP) a acceder a sus cuentas y ejecutar pagos a través de APIs estandarizadas y seguras.</p>
+          </div>
+
+          <div class="content-block">
+            <h3>PSD2 y los roles TPP</h3>
+            <p>La <strong>Directiva de Servicios de Pago 2 (PSD2)</strong> de la UE obliga a los bancos a exponer APIs a Terceros Proveedores de Servicios de Pago (TPP), bajo consentimiento explícito del cliente. Existen dos roles principales:</p>
+            <ul>
+              <li><strong>AISP</strong> (Account Information Service Provider): consulta saldos y movimientos (sólo lectura) con consentimiento recurrente.</li>
+              <li><strong>PISP</strong> (Payment Initiation Service Provider): inicia pagos en nombre del cliente desde la cuenta del banco.</li>
+            </ul>
+          </div>
+
+          <div class="content-block">
+            <h3>PSD3: la evolución</h3>
+            <p>La próxima <strong>PSD3</strong> (borrador 2023) añade: <em>permisos de pago</em> más granulares y revocables, formato único de consentimiento en Shared Data Infrastructure (SDI), supresión de la excepción SCC (Strong Customer Authentication carve-outs) para algunos flujo, y marco para <strong>Financial Data Access (FiDA)</strong> que amplia el open data más allá de pagos a hipotecas, inversión y pensiones.</p>
+          </div>
+
+          <div class="content-block">
+            <h3>FAPI: el perfil de seguridad financiero</h3>
+            <p>Open Banking no es OAuth 2.0 en vanilla: usa el perfil <strong>FAPI</strong> (Financial-grade API) del OpenID Foundation, que añade garantías criptográficas para evitar ataques de redirección y token interception:</p>
+            <ul>
+              <li><code>authorization_details</code> (RAR — Requesting Party Authorization) por pago concreto.</li>
+              <li><strong>PKCE obligatorio</strong> y <code>state</code> con alta entropía.</li>
+              <li><strong>JAR</strong> (JWT-Secured Authorization Request): el request al endpoint de autorización va firmado como JWT.</li>
+              <li><strong>PAR</strong> (Pushed Authorization Requests): el request se push-ea al AS y se intercambia por un <code>request_uri</code>.</li>
+              <li><strong>mTLS</strong> certificate-bound access tokens: el token está ligado al certificado del cliente; sin la clave privada no se puede usar.</li>
+            </ul>
+            <div class="code-wrapper">
+              <div class="code-header">
+                <span class="code-lang">HTTP</span>
+                <button class="copy-btn">📋 Copiar</button>
+              </div>
+              <pre><code>POST /payments/domestic-transfers HTTP/1.1
+Host: bank.example.com
+Authorization: Bearer 2YotnFZFEjr1zCsicMWpAA
+x-fapi-auth-date: 2026-08-11T10:30:00Z
+x-fapi-customer-ip-address: 203.0.113.5
+x-fapi-interaction-id: 789-abc-123
+Content-Type: application/json; charset=utf-8
+
+{
+  "instructedAmount": { "amount": "1250.00", "currency": "EUR" },
+  "creditor": { "name": "Ada Lovelace", "iban": "DE89..." },
+  "remittanceInformationUnstructured": "Factura #2026-1145"
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <h3>SCA: Strong Customer Authentication</h3>
+            <p>PSD2 exige <strong>SCA</strong>: dos factores independientes de tres posibles: <em>algo que sabe</em> (PIN, password), <em>algo que tiene</em> (token físico, app autenticadora) y <em>algo que es</em> (biometría). El pago admite excepciones limitadas (low-value recurring, trusted beneficiary); en general, cada pago exige un challenge al usuario final.</p>
+            <div class="callout warning">
+              <div class="callout-icon">⚠️</div>
+              <div class="callout-content">
+                <h4>mTLS y certificate-bound tokens</h4>
+                <p>Sin mTLS con <code>tls_client_auth</code>, un access token filtrado sería suficiente para ejecutar pagos. Con certificate binding, aunque el token se escape, no se puede usar sin el certificado del TPP correspondiente. Es el pilar de FAPI 2.0.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="completion-box">
+            <span>¿Has revisado y comprendido los conceptos de este capítulo?</span>
+            <button class="completion-btn" data-section="open-banking">Marcar como Completado</button>
+          </div>
+        </section>
+
+        <!-- ==================== 04 · AGENTIC BANKING ==================== -->
+        <section id="agentic-banking" class="doc-section" aria-labelledby="agentic-banking-heading">
+          <div class="section-header">
+            <span class="section-tag">Capítulo 04</span>
+            <h2 class="section-title" id="agentic-banking-heading">Agentic Banking: la Banca de Agentes Autónomos</h2>
+            <p class="section-description">Más allá de los chatbots: agentes de IA capaces de razonar, planificar y ejecutar acciones financieras reales (transferencias, conciliaciones, inversión) con autorización delegada segura y trazabilidad total.</p>
+          </div>
+
+          <div class="content-block">
+            <h3>¿Qué es un agente financiero?</h3>
+            <p>Un <strong>agente autónomo</strong> combina un LLM como motor de razonamiento con acceso a <em>herramientas</em> (APIs) y a <em>memoria</em> (estado de tareas). En banca, esas herramientas son endpoints Open Banking, endpoints ISO 20022 y modelos antifraude. La diferencia con un chatbot es el ciclo <strong>ReAct</strong> (Reasoning + Acting): el agente piensa, decide, actúa, observa el resultado y vuelve a razonar.</p>
+            <div class="code-wrapper">
+              <div class="code-header">
+                <span class="code-lang">JSON</span>
+                <button class="copy-btn">📋 Copiar</button>
+              </div>
+              <pre><code>{
+  "role": "conciliacion_diaria",
+  "reasoning": "El reporte camt.053 muestra 3 movimientos sin match en ledger.",
+  "action": {
+    "tool": "ledger.search",
+    "args": { "amount": "1500.00", "since": "2026-08-10" }
+  },
+  "observation": "Encontrado: MX-9876 en estado 'pending'.",
+  "next": "ledger.patch_status MX-9876 reconciled"
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="content-block">
+            <h3>Patrones de autorización</h3>
+            <p>Un agente no debe operar con las credenciales del cliente final. Surgen tres patrones:</p>
+            <ul>
+              <li><strong>Delegación OAuth 2.1 con scope granular</strong>: el cliente otorga al agente un <em>access token</em> con scope <code>payments:transfer:limit:500</code> y duración acotada. El agente no puede sobrepasar el límite.</li>
+              <li><strong>User-less Service Accounts</strong>: el agente se autentica como servicio con mTLS y firma sus llamadas; el banco audita cada acción en un log inmutable.</li>
+              <li><strong>Authorización humana en el loop</strong>: para acciones sensitivas (transferencias > umbral, abrir cuenta), el agente solicita una segunda firma vía deep link a la app del cliente.</li>
+            </ul>
+          </div>
+
+          <div class="content-block">
+            <h3>Casos de uso en producción</h3>
+            <div class="cards-grid">
+              <div class="card">
+                <span class="card-icon">🔁</span>
+                <h3 class="card-title">Conciliación contable</h3>
+                <p class="card-desc">Matchea <code>camt.053</code> contra ledger interno, propone asientos de ajuste y los aplica con autorización del CFO.</p>
+              </div>
+              <div class="card">
+                <span class="card-icon">🎯</span>
+                <h3 class="card-title">Tesorería autónoma</h3>
+                <p class="card-desc">Mueve liquidez entre cuentas subsidiarias para mantener cobertura mínima y maximizar rendimiento overnight sin intervención humana.</p>
+              </div>
+              <div class="card">
+                <span class="card-icon">🛡️</span>
+                <h3 class="card-title">Antifraude reactivo</h3>
+                <p class="card-desc">Tras una alerta, congela la tarjeta, contacta al cliente por su canal preferido y, si confirma, reactiva o cancela.</p>
+              </div>
+              <div class="card">
+                <span class="card-icon">📉</span>
+                <h3 class="card-title">Gestión de riesgo</h3>
+                <p class="card-desc">Simula escenarios macro sobre cartera de crédito y propone rebalanceos al comité de riesgos.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout warning">
+            <div class="callout-icon">⚠️</div>
+            <div class="callout-content">
+              <h4>Riesgos y gobernanza</h4>
+              <p>Los agentes pueden <strong>alucinar endpoints</strong>, ejecutar pagos duplicados o interpretar mal contexto. El despliegue responsable exige: <em>(a)</em> sandbox de herramientas con simulation mode, <em>(b)</em> IDs de trazabilidad únicos por acción (<code>x-agent-action-id</code>), <em>(c)</em> timeouts y circuit breakers, y <em>(d)</em> hoja de ruta de auditoría firmada (blockchain interna o WORM log).</p>
+            </div>
+          </div>
+
+          <div class="completion-box">
+            <span>¿Has revisado y comprendido los conceptos de este capítulo?</span>
+            <button class="completion-btn" data-section="agentic-banking">Marcar como Completado</button>
+          </div>
+        </section>
+
+        <!-- ==================== 05 · HERRAMIENTAS & RECURSOS ==================== -->
+        <section id="herramientas" class="doc-section" aria-labelledby="herramientas-heading">
+          <div class="section-header">
+            <span class="section-tag">Recursos</span>
+            <h2 class="section-title" id="herramientas-heading">Recursos & Referencias</h2>
+            <p class="section-description">Documentación oficial, especificaciones y comunidades para profundizar en cada pilar de la arquitectura FinTech moderna.</p>
+          </div>
+
+          <div class="content-block">
+            <h3>🏛️ Arquitectura & Cloud-Native</h3>
+            <ul>
+              <li><a href="https://landscape.cncf.io/" target="_blank" rel="noopener">CNCF Landscape</a> — mapa del ecosistema cloud-native (Kafka alternatives, service mesh, serverless).</li>
+              <li><a href="https://microservices.io/" target="_blank" rel="noopener">microservices.io</a> — patrones de Chris Richardson (Saga, CQRS, API Composition).</li>
+              <li><a href="https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices" target="_blank" rel="noopener">Azure Architecture Center</a> — guías reference architectures para banca.</li>
+            </ul>
+          </div>
+
+          <div class="content-block">
+            <h3>📨 ISO 20022 & Rieles</h3>
+            <ul>
+              <li><a href="https://www.iso20022.org/" target="_blank" rel="noopener">iso20022.org</a> — catálogo oficial de mensajes y esquemas XSD.</li>
+              <li><a href="https://www.swift.com/our-solutions/financial-messaging/swift-gpi" target="_blank" rel="noopener">SWIFT gpi</a> — propuesta de valor cross-border con ISO 20022.</li>
+              <li><a href="https://www.frbservices.org/financial-services/fednow" target="_blank" rel="noopener">FedNow Service</a> — riel instantáneo de la Reserva Federal de EE. UU.</li>
+              <li><a href="https://www.bcb.gov.br/estabilidadefinanceira/pix" target="_blank" rel="noopener">PIX Banco Central do Brasil</a>.</li>
+              <li><a href="https://www.ebaclearing.eu/sepa-instant/" target="_blank" rel="noopener">SEPA Instant</a> (EBA Clearing).</li>
+            </ul>
+          </div>
+
+          <div class="content-block">
+            <h3>🌐 Open Banking & FAPI</h3>
+            <ul>
+              <li><a href="https://www.openbanking.org.uk/" target="_blank" rel="noopener">Open Banking Implementation Entity (UK)</a>.</li>
+              <li><a href="https://openid.net/wg/fapi/" target="_blank" rel="noopener">OpenID Foundation — FAPI WG</a>.</li>
+              <li><a href="https://ec.europa.eu/info/law/payment-services-psd-2-directive-eu-2015-2366_en" target="_blank" rel="noopener">PSD2 — European Commission</a>.</li>
+              <li><a href="https://www.berlin-group.org/" target="_blank" rel="noopener">Berlin Group NextGenPSD2</a> — esquema operativo estándar europeo.</li>
+            </ul>
+          </div>
+
+          <div class="content-block">
+            <h3>🤖 Agentic Banking</h3>
+            <ul>
+              <li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocol</a> — protocolo para conectar LLMs con herramientas externas de forma estandarizada.</li>
+              <li><a href="https://www.openbankingtracker.com/" target="_blank" rel="noopener">Open Banking Tracker</a> — cobertura global de APIs abiertas.</li>
+              <li><a href="https://lilianweng.github.io/posts/2023-06-23-agent/" target="_blank" rel="noopener">LLM Powered Autonomous Agents</a> — survey de Lilian Weng.</li>
+            </ul>
+          </div>
+
+          <div class="callout info">
+            <div class="callout-icon">📚</div>
+            <div class="callout-content">
+              <h4>Próximos pasos</h4>
+              <p>Sigue el orden de los capítulos 1 → 4 para una travesía arquitectónica completa. Usa el Inspector ISO 20022 del capítulo 2 para familiarizarte con la estructura de los mensajes. Revisa el diagrama del capítulo 1 para visualizar cómo encajan los componentes event-driven.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="page-footer">
+        <p>FinTech Architecture Manual · Generado con ♥ y asistencia de IA · 2026</p>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span id="toast-msg">Listo</span>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
